@@ -1,0 +1,103 @@
+import '../models/title.dart';
+
+// Small, clearly labelled sample for first launch without a read token.
+Film sample(
+  int id,
+  String title,
+  String year,
+  String poster,
+  String backdrop,
+  double score,
+  int time,
+  String story,
+  Map<int, String> genres, [
+  List<int> seasons = const [],
+]) => Film({
+  'id': id,
+  'title': title,
+  'release_date': year,
+  'poster_path': '/$poster.jpg',
+  'backdrop_path': '/$backdrop.jpg',
+  'vote_average': score,
+  'runtime': time,
+  'overview': story,
+  'genres': [
+    for (final g in genres.entries) {'id': g.key, 'name': g.value},
+  ],
+  'seasons': [
+    for (int i = 0; i < seasons.length; i++)
+      {'season_number': i + 1, 'episode_count': seasons[i]},
+  ],
+  'number_of_episodes': seasons.fold<int>(0, (a, b) => a + b),
+}, seasons.isEmpty ? 'movie' : 'tv');
+
+final examples = [
+  sample(
+    693134,
+    'Dune: Part Two',
+    '2024',
+    '1pdfLvkbY9ohJlCjQH2CZjjYVvJ',
+    'xOMo8BRK7PfcJvTgMVSQPE2d6uX',
+    8.2,
+    166,
+    'Paul finds refuge among the Fremen as war draws closer on Arrakis.',
+    {878: 'Science Fiction', 28: 'Action'},
+  ),
+  sample(
+    95396,
+    'Severance',
+    '2022',
+    'lFf6LLrQjYldcZItzOkGmMMigP7',
+    'sA0zzKQvwqhBhF8XRPuZ8t9vvtT',
+    8.4,
+    50,
+    'At Lumon, a team of office workers can only remember their lives inside the building.',
+    {18: 'Drama', 9648: 'Mystery'},
+    [9, 10],
+  ),
+  sample(
+    157336,
+    'Interstellar',
+    '2014',
+    'gEU2QniE6E77NI6lCU6MxlNBvIx',
+    'xJHokMbljvjADYdit5fK5VQsXEG',
+    8.5,
+    169,
+    'A pilot leaves his family to search for a new home beyond our solar system.',
+    {878: 'Science Fiction', 18: 'Drama'},
+  ),
+  sample(
+    1396,
+    'Breaking Bad',
+    '2008',
+    'ztkUQFLlC19CCMYHW9o1zWhJRNq',
+    'tsRy63Mu5cu8etL1X7ZLyf7UP1M',
+    8.9,
+    47,
+    'A chemistry teacher makes a dangerous bargain to provide for his family.',
+    {18: 'Drama', 80: 'Crime'},
+    [7, 13, 13, 13, 16],
+  ),
+  sample(
+    27205,
+    'Inception',
+    '2010',
+    'oYuLEt3zVCKq57qu2F8dT7NIa6f',
+    's3TBrRGB1iav7gFOCNx3H31MoES',
+    8.4,
+    148,
+    'An expert in stealing secrets from dreams must plant an idea instead.',
+    {28: 'Action', 878: 'Science Fiction'},
+  ),
+  sample(
+    496243,
+    'Parasite',
+    '2019',
+    '7IiTTgloJzvGI1TAYymCfbfl3vT',
+    'ApiBzeaa95TNYliSbQ8pJv4Fje7',
+    8.5,
+    133,
+    'Two families in Seoul become entangled through an elaborate deception.',
+    {18: 'Drama', 35: 'Comedy'},
+  ),
+];
